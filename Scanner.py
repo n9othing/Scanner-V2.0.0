@@ -223,7 +223,7 @@ class Logger:
         self._entries: List[Dict] = []
 
     def _log(self, level: str, msg: str, color: str = "", symbol: str = "*"):
-        timestamp = datetime.datetime.utcnow().isoformat()
+        timestamp = datetime.datetime.now(datetime.timezone.utc).isoformat()  
         formatted = f"{Colors.BOLD}[{timestamp[:19]}]{Colors.RESET} {color}[{symbol}]{Colors.RESET} {msg}"
 
         with self._lock:
